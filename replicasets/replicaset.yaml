@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: showhost-replicaset
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      app: showhost
+  template:
+    metadata:
+      labels:
+        app: showhost
+    spec:
+      containers:
+      - name: showhost
+        image: pestana1984/phpshowhost:v1
+        ports:
+        - containerPort: 80
+          protocol: TCP
